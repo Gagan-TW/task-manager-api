@@ -9,6 +9,41 @@ function createTask(data) {
     tasks.push(newTask);
     return newTask;
 }
-Module.exports = {
-    createTask
+
+
+function getTasks() {
+    return tasks;
+}
+
+function getTaskById(id) {
+    return tasks.find(task => task.id === id);
+}
+
+
+function updateTask(id, data) {
+    const task = getTaskById(id);
+    if (!task) {
+        return null;
+    }
+    task.title = data.title;
+    return task; 
+}
+
+function deleteTask(id) {
+    const index = tasks.findIndex(task => task.id === id);  
+    if (index === -1) {
+        return false;
+    }
+    tasks.splice(index, 1);
+    return true;
+}
+
+
+module.exports = {
+    createTask,
+    getTasks,
+    getTaskById,
+    updateTask,
+    deleteTask
 };
+
